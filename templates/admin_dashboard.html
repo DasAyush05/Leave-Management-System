@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Admin Dashboard</h2>
+
+<div class="row">
+
+    <div class="col-md-3">
+
+        <div class="card bg-primary text-white">
+
+            <div class="card-body">
+                <h5>Total Employees</h5>
+                <h2>{{ total_employees }}</h2>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card bg-warning text-dark">
+
+            <div class="card-body">
+                <h5>Pending Employees</h5>
+                <h2>{{ pending_employees }}</h2>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card bg-success text-white">
+
+            <div class="card-body">
+                <h5>Approved Leaves</h5>
+                <h2>{{ approved_leaves }}</h2>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card bg-danger text-white">
+
+            <div class="card-body">
+                <h5>Rejected Leaves</h5>
+                <h2>{{ rejected_leaves }}</h2>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<hr>
+
+<a
+    href="{{ url_for('pending_employees') }}"
+    class="btn btn-warning">
+
+    Pending Employee Approvals
+
+</a>
+<a
+    href="{{ url_for('admin_leave_requests') }}"
+    class="btn btn-primary">
+
+    Manage Leave Requests
+
+</a>
+<br><br>
+
+<a
+    href="{{ url_for('logout') }}"
+    class="btn btn-danger">
+
+    Logout
+
+</a>
+<a
+    href="{{ url_for('export_csv') }}"
+    class="btn btn-success">
+
+    Export Leave Records
+
+</a>
+<a
+    href="{{ url_for('manage_employees_page') }}"
+    class="btn btn-info">
+
+    Manage Employees
+
+</a>
+{% endblock %}

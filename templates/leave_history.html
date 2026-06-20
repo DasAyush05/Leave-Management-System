@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    Leave History
+</h2>
+
+<table class="table table-bordered">
+
+    <thead class="table-dark">
+
+        <tr>
+
+            <th>Type</th>
+            <th>Days</th>
+            <th>Status</th>
+            <th>Comment</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for leave in leaves %}
+
+        <tr>
+
+            <td>{{ leave.leave_type }}</td>
+
+            <td>{{ leave.total_days }}</td>
+
+            <td>{{ leave.status }}</td>
+
+            <td>{{ leave.admin_comment }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+<a
+    href="{{ url_for('employee_dashboard') }}"
+    class="btn btn-secondary">
+
+    Back
+
+</a>
+
+{% endblock %}

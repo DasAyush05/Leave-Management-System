@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Edit Employee</h2>
+
+<form method="POST">
+
+    <div class="mb-3">
+        <label>Name</label>
+        <input
+            type="text"
+            name="name"
+            class="form-control"
+            value="{{ employee.name }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Email</label>
+        <input
+            type="email"
+            name="email"
+            class="form-control"
+            value="{{ employee.email }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Phone</label>
+        <input
+            type="text"
+            name="phone"
+            class="form-control"
+            value="{{ employee.phone }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Department</label>
+        <input
+            type="text"
+            name="department"
+            class="form-control"
+            value="{{ employee.department }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Designation</label>
+        <input
+            type="text"
+            name="designation"
+            class="form-control"
+            value="{{ employee.designation }}">
+    </div>
+
+    <div class="mb-3">
+
+        <label>Status</label>
+
+        <select
+            name="status"
+            class="form-select">
+
+            <option>Active</option>
+            <option>Inactive</option>
+            <option>Suspended</option>
+
+        </select>
+
+    </div>
+
+    <button
+        type="submit"
+        class="btn btn-success">
+
+        Save Changes
+
+    </button>
+
+</form>
+
+{% endblock %}

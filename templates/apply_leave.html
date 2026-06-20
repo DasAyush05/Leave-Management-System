@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card shadow">
+
+    <div class="card-header bg-primary text-white">
+
+        <h3>Apply Leave</h3>
+
+    </div>
+
+    <div class="card-body">
+
+        <form
+            method="POST"
+            enctype="multipart/form-data">
+
+            <div class="mb-3">
+
+                <label>Leave Type</label>
+
+                <select
+                    name="leave_type"
+                    class="form-select"
+                    required>
+
+                    <option>Sick Leave</option>
+                    <option>Parental Leave</option>
+                    <option>Earned Leave</option>
+                    <option>Unpaid Leave</option>
+
+                </select>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Start Date</label>
+
+                <input
+                    type="date"
+                    name="start_date"
+                    class="form-control"
+                    required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>End Date</label>
+
+                <input
+                    type="date"
+                    name="end_date"
+                    class="form-control"
+                    required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Reason</label>
+
+                <textarea
+                    name="reason"
+                    class="form-control"
+                    rows="4"
+                    required></textarea>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Upload PDF Application</label>
+
+                <input
+                    type="file"
+                    name="pdf_file"
+                    class="form-control"
+                    accept=".pdf"
+                    required>
+
+            </div>
+
+            <button
+                type="submit"
+                class="btn btn-primary">
+
+                Submit Leave Request
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
